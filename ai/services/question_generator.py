@@ -1,4 +1,5 @@
 from typing import List, Dict, Any
+from ai.models.requirement import RequirementItem, ClarificationQuestion
 
 CATEGORIES = [
     "Functional requirements", "UI/UX requirements", "Technical requirements",
@@ -65,3 +66,34 @@ def generate_clarification_questions(
                 req_ref=title
             )
     return out
+
+
+def generate_questions(
+    items: List[RequirementItem], missing_areas: List[str]
+) -> List[ClarificationQuestion]:
+    req_dicts = [
+        {
+            "title": r.title,
+            "description": r.description,
+            "status": r.status,
+            "quote": r.evidence_quote,
+        }
+        for r in items
+    ] + [
+        {
+            "title": area,
+            "description": area,
+            "status": "missing",
+            "quote": "",
+        }
+        for area in missing_areas
+    ]
+    raw_qs = generate_clarification_questions(req_dicts, conflicts=[])
+    return [
+        ClarificationQuestion(
+            category=q["category"],
+            question=q["question"],
+            priority=q["priority"].lower(),
+        )
+        for q in raw_qs
+    ]

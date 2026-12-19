@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .db.database import Base, engine
-from .api.routes import router
+from .api.routes import health, router
 
 Base.metadata.create_all(bind=engine)
 
@@ -14,3 +14,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(router)
+
+
+@app.get("/health")
+def root_health():
+    return health()

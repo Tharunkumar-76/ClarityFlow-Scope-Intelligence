@@ -1,0 +1,9 @@
+{
+  "buildCommand": "",
+  "outputDirectory": "frontend",
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/health", "destination": "/api/index.py" }
+  ]
+}

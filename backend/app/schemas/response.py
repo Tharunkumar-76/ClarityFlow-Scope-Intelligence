@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import List
+from typing import Any, Dict, List
 
 class RequirementOut(BaseModel):
     code: str
@@ -22,6 +22,8 @@ class AnalyzeResponse(BaseModel):
     clarification_questions: List[QuestionOut]
     project_brief: str
     missing_areas: List[str]
+    conflicts: List[Dict[str, Any]] = []
+    analysis_mode: str = "rule_based_fallback"
 
 class ScopeCheckResponse(BaseModel):
     classification: str

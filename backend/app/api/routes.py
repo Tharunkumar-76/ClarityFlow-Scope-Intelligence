@@ -15,6 +15,9 @@ from ai.services.conflict_detection import detect_cross_document_conflicts
 from ai.services.question_generator import generate_clarification_questions
 from ai.services.scope_comparison import assess_scope_change, compare_baselines
 from ai.services.llm_service import get_ai_provider_status
+from ..schemas.request import AnalyzeRequest, ScopeCheckRequest
+from ..schemas.response import AnalyzeResponse, ScopeCheckResponse
+from ..services.analysis_service import analyze_project_text, evaluate_scope_creep
 
 router = APIRouter(prefix="/api/v1", tags=["clarityflow"])
 ALLOWED_EXTS = {".pdf", ".docx", ".txt", ".csv", ".md", ".json"}
@@ -61,6 +64,14 @@ class ChangeRequestApprove(BaseModel):
 @router.get("/health")
 def health():
     return {"status": "ok", "ai_engine": get_ai_provider_status()}
+
+@router.post("/analyze", response_model=AnalyzeResponse)
+def analyze_text(payload: AnalyzeRequest):
+    return analyze_project_text(payload)
+
+@router.post("/scope-check", response_model=ScopeCheckResponse)
+def scope_check(payload: ScopeCheckRequest):
+    return evaluate_scope_creep(payload)
 
 @router.post("/projects")
 def create_project(payload: ProjectCreate, db: Session = Depends(get_db)):
